@@ -1,0 +1,46 @@
+@import 'tailwindcss';
+
+@theme {
+  --font-sans: 'IBM Plex Sans Arabic', system-ui, sans-serif;
+  --color-sand: #f1ece2;
+  --color-paper: #fffcf6;
+  --color-ink: #12261c;
+  --color-muted: #5d6b63;
+  --color-line: #e2dacb;
+  --color-forest: #0f5c3d;
+  --color-forest-2: #147a52;
+  --color-gold: #9a6b12;
+  --color-alert: #c8102e;
+  --color-ok: #0f7a45;
+}
+
+html,
+body,
+#root {
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--color-sand);
+  color: var(--color-ink);
+}
+
+#root {
+  min-height: 100svh;
+}
+
+@media print {
+  aside,
+  header {
+    display: none !important;
+  }
+
+  main {
+    padding: 0 !important;
+  }
+}
+
+::selection {
+  background: #cfe5d8;
+}
