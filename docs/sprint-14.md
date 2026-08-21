@@ -48,3 +48,15 @@
 - [x] قرارات اليوم تُجمع من فواتير موقوفة + ICV + مواعيد ≤48س
 - [x] تصدير موجز الصباح PDF عبر `pdfReport.exportMorningBrief`
 - [x] فحص فاتورة في `/guardian` → `upsertInvoice` → القائمة تتحدث فوراً (نفس Context)
+
+## يوم 6 — DoD
+
+- [x] جدول `/tenders` مع فرز القيمة / الأيام / الملاءمة (رؤوس قابلة للنقر)
+- [x] `fitScore.ts` + ألوان متدرّجة (≥70 أخضر · 45–69 ذهبي · &lt;45 أحمر)
+- [x] فلترة مدينة/جهة + تبديل بطاقات
+
+## يوم 7 — DoD
+
+- [x] مراجعة RTL / موبايل / وضع داكن — `docs/week-1-review.md`
+- [x] Commit: `week-1: siraj design system + bento + tenders fit score`
+- [x] Build نظيف (تحذيرات Fast Refresh فقط، لا أخطاء)
