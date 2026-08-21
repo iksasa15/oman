@@ -1,5 +1,14 @@
+/** أرقام إنجليزية مالية (سِراج 1.3) — ليست هندية */
+export function latinNum(value: number, fractionDigits = 0) {
+  return value.toLocaleString('en-US', {
+    minimumFractionDigits: fractionDigits,
+    maximumFractionDigits: fractionDigits,
+  })
+}
+
 export function omr(value: number) {
-  return `${value.toLocaleString('ar-OM')} ر.ع`
+  const digits = Number.isInteger(value) ? 0 : 3
+  return `${latinNum(value, digits)} ر.ع`
 }
 
 export function formatDate(iso: string) {

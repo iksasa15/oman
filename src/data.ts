@@ -267,6 +267,10 @@ export const suppliers: Supplier[] = [
     category: 'حديد تسليح',
     certificateId: 'ICV-OM-4412',
     icvExpiresOn: '2027-03-31',
+    rating: 5,
+    onTimePercent: 94,
+    deals: 12,
+    lastProject: 'هيكل مبنى إداري — الوطية',
   },
   {
     id: 'sup-importsteel',
@@ -280,6 +284,10 @@ export const suppliers: Supplier[] = [
     omanWorkforce: 18,
     category: 'حديد تسليح',
     certificateId: '—',
+    rating: 2,
+    onTimePercent: 71,
+    deals: 8,
+    lastProject: 'توريد حديد — بركاء',
   },
   {
     id: 'sup-omancement',
@@ -294,6 +302,10 @@ export const suppliers: Supplier[] = [
     category: 'إسمنت',
     certificateId: 'ICV-OM-2281',
     icvExpiresOn: '2027-06-30',
+    rating: 5,
+    onTimePercent: 96,
+    deals: 20,
+    lastProject: 'خرسانات خزان — نزوى',
   },
   {
     id: 'sup-dhofaragg',
@@ -308,6 +320,10 @@ export const suppliers: Supplier[] = [
     category: 'ركام ورمال',
     certificateId: 'ICV-SME-901',
     icvExpiresOn: '2027-01-15',
+    rating: 4,
+    onTimePercent: 89,
+    deals: 6,
+    lastProject: 'رصف داخلي — صلالة',
   },
   {
     id: 'sup-electro',
@@ -322,6 +338,10 @@ export const suppliers: Supplier[] = [
     category: 'أعمال كهربائية',
     certificateId: 'ICV-SUB-118',
     icvExpiresOn: '2026-11-30',
+    rating: 4,
+    onTimePercent: 88,
+    deals: 5,
+    lastProject: 'كهرباء مدرسة — السيب',
   },
   {
     id: 'sup-hvac-import',
@@ -335,6 +355,10 @@ export const suppliers: Supplier[] = [
     omanWorkforce: 22,
     category: 'تكييف',
     certificateId: '—',
+    rating: 3,
+    onTimePercent: 76,
+    deals: 3,
+    lastProject: 'تكييف مكاتب — الخوض',
   },
   {
     id: 'sup-muscatsteel',
@@ -350,6 +374,10 @@ export const suppliers: Supplier[] = [
     certificateId: 'ICV-OM-1188',
     icvExpiresOn: '2025-12-31',
     spendOmr: 52_000,
+    rating: 3,
+    onTimePercent: 80,
+    deals: 4,
+    lastProject: 'حديد خفيف — مسقط',
   },
 ]
 
@@ -412,7 +440,77 @@ export const demoMatches: Record<'cement' | 'steel' | 'icv', InvoiceMatch> = {
 
 export const demoInvoices = Object.values(demoMatches)
 
-export function isIcvExpired(supplier: Supplier, asOf = '2026-08-16') {
+/** نبض أسبوعي — مناقصات مكتشفة آخر 7 أيام (تجريبي) */
+export const weeklyPulse = [
+  { day: 'س', count: 2 },
+  { day: 'أ', count: 4 },
+  { day: 'إ', count: 3 },
+  { day: 'ث', count: 5 },
+  { day: 'أ', count: 2 },
+  { day: 'خ', count: 6 },
+  { day: 'ج', count: 4 },
+]
+
+/** سجل أسعار شهرية — حديد / إسمنت */
+export const priceDrift = [
+  { month: 'فبر', steel: 242, cement: 35.2 },
+  { month: 'مار', steel: 245, cement: 35.5 },
+  { month: 'أبر', steel: 248, cement: 35.8 },
+  { month: 'ماي', steel: 250, cement: 36.0 },
+  { month: 'يون', steel: 249, cement: 36.2 },
+  { month: 'يول', steel: 252, cement: 36.4 },
+  { month: 'أغس', steel: 253, cement: 36.5 },
+]
+
+export const projectDeliveries = [
+  { id: 'del-1', date: '2026-09-12', title: 'تسليم ابتدائي — صيانة مدارس الداخلية' },
+  { id: 'del-2', date: '2026-10-01', title: 'مرحلة هيكل — مبنى إداري الوطية' },
+]
+
+export const bidDocuments = [
+  'شهادة تصنيف الدرجة الثانية',
+  'شهادة ICV سارية للشركة',
+  'ضمان بنكي ابتدائي',
+  'السجل التجاري',
+  'خبرات مماثلة (عقود سابقة)',
+  'خطة السلامة والموقع',
+]
+
+/** بذرة سجل النشاط — تُحمَّل مرة عند أول تشغيل */
+export const auditSeed = [
+  {
+    id: 'aud-seed-1',
+    at: '2026-08-20T08:12:00.000Z',
+    actorId: 'user-manager',
+    actorName: 'مدير الشركة',
+    roleLabel: 'مدير',
+    action: 'approve_invoice' as const,
+    summary: 'اعتماد صرف فاتورة INV-SEED-01 (إسمنت مطابق)',
+    ref: 'INV-SEED-01',
+  },
+  {
+    id: 'aud-seed-2',
+    at: '2026-08-20T08:18:00.000Z',
+    actorId: 'user-manager',
+    actorName: 'مدير الشركة',
+    roleLabel: 'مدير',
+    action: 'block_invoice' as const,
+    summary: 'إيقاف صرف فاتورة INV-SEED-02 (حديد +5 ر.ع)',
+    ref: 'INV-SEED-02',
+  },
+  {
+    id: 'aud-seed-3',
+    at: '2026-08-20T09:05:00.000Z',
+    actorId: 'user-manager',
+    actorName: 'مدير الشركة',
+    roleLabel: 'مدير',
+    action: 'icv_alert' as const,
+    summary: 'تنبيه شهادة ICV منتهية — INV-SEED-03',
+    ref: 'INV-SEED-03',
+  },
+]
+
+export function isIcvExpired(supplier: Supplier, asOf = '2026-08-21') {
   return Boolean(supplier.icvExpiresOn && supplier.icvExpiresOn < asOf)
 }
 

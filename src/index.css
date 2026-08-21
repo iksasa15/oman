@@ -1,17 +1,43 @@
 @import 'tailwindcss';
 
+/* ═══════════════════════════════════════════
+   سِراج (Siraj) — Design System v2
+   فخامة هادئة · دلالة لونية مقدّسة · RTL Native · طابع إنشائي
+   ═══════════════════════════════════════════ */
+
 @theme {
-  --font-sans: 'IBM Plex Sans Arabic', system-ui, sans-serif;
-  --color-sand: #f1ece2;
-  --color-paper: #fffcf6;
-  --color-ink: #12261c;
-  --color-muted: #5d6b63;
-  --color-line: #e2dacb;
-  --color-forest: #0f5c3d;
-  --color-forest-2: #147a52;
-  --color-gold: #9a6b12;
-  --color-alert: #c8102e;
-  --color-ok: #0f7a45;
+  --font-sans: 'IBM Plex Sans Arabic', 'Tajawal', system-ui, sans-serif;
+  --font-latin: 'Inter', system-ui, sans-serif;
+
+  /* محايدات — مساحات كبيرة */
+  --color-sand: #faf8f3;
+  --color-sand-100: #f1ede3;
+  --color-paper: #fffcfa;
+  --color-ink: #1c2321;
+  --color-muted: #4b5450;
+  --color-line: #d8d3c6;
+  --color-charcoal: #12140f;
+
+  /* علامة — جرعات صغيرة */
+  --color-forest: #16694e;
+  --color-forest-2: #0b3d2e;
+  --color-emerald-100: #e4f2eb;
+  --color-gold: #b8862e;
+  --color-gold-100: #fbf1de;
+
+  /* دلالة مقدّسة */
+  --color-ok: #16694e;
+  --color-ok-soft: #e4f2eb;
+  --color-alert: #b3261e;
+  --color-alert-soft: #fbeae9;
+
+  --radius-siraj: 6px;
+  --cut-siraj: 8px;
+}
+
+html {
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
 }
 
 html,
@@ -24,10 +50,117 @@ body {
   margin: 0;
   background: var(--color-sand);
   color: var(--color-ink);
+  font-family: var(--font-sans);
+  font-size: 15px;
+  line-height: 1.6;
 }
 
 #root {
   min-height: 100svh;
+}
+
+/* أرقام وأكواد لاتينية — محاذاة مالية أوضح */
+.font-latin,
+.tabular-nums,
+code,
+kbd {
+  font-family: var(--font-latin);
+  font-variant-numeric: tabular-nums;
+}
+
+/* خلفية مخطط هندسي — لوحة التحكم فقط */
+.siraj-blueprint {
+  background-color: var(--color-sand);
+  background-image:
+    linear-gradient(to left, rgb(28 35 33 / 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(28 35 33 / 0.04) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+/* بطاقة سِراج — زوايا حادة هادئة */
+.siraj-card {
+  border-radius: var(--radius-siraj);
+  border: 1px solid var(--color-line);
+  background: var(--color-paper);
+  box-shadow: 0 10px 28px rgb(18 20 15 / 0.04);
+}
+
+/* زاوية قص علوية (صناعية) — لبطاقات الحالة */
+.siraj-cut {
+  clip-path: polygon(
+    0 0,
+    calc(100% - var(--cut-siraj)) 0,
+    100% var(--cut-siraj),
+    100% 100%,
+    0 100%
+  );
+}
+
+.siraj-cut-start {
+  clip-path: polygon(
+    var(--cut-siraj) 0,
+    100% 0,
+    100% 100%,
+    0 100%,
+    0 var(--cut-siraj)
+  );
+}
+
+/* ختم اعتماد/إيقاف — micro-interaction */
+@keyframes siraj-stamp {
+  0% {
+    transform: scale(1.12) rotate(-4deg);
+    opacity: 0;
+  }
+  60% {
+    transform: scale(0.98) rotate(1deg);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1) rotate(0deg);
+    opacity: 1;
+  }
+}
+
+.siraj-stamp {
+  animation: siraj-stamp 0.45s cubic-bezier(0.2, 0.9, 0.2, 1) both;
+}
+
+/* تايبوغرافيا هرمية — 1.3 */
+.siraj-h1 {
+  font-size: 32px;
+  font-weight: 700;
+  line-height: 1.6;
+  letter-spacing: -0.01em;
+}
+
+.siraj-h2 {
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 1.6;
+}
+
+.siraj-h3 {
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 1.6;
+}
+
+.siraj-caption {
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--color-muted);
+}
+
+/* أرقام مالية في الجداول — إنجليزية + محاذاة يمين */
+.siraj-money,
+td.siraj-money,
+th.siraj-money {
+  font-family: var(--font-latin);
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+  direction: ltr;
+  unicode-bidi: isolate;
 }
 
 @media print {
@@ -42,5 +175,48 @@ body {
 }
 
 ::selection {
-  background: #cfe5d8;
+  background: var(--color-emerald-100);
+  color: var(--color-forest-2);
+}
+
+/* ═══ الوضع الداكن — Charcoal 950 لاجتماعات المساء ═══ */
+html.dark {
+  --color-sand: #12140f;
+  --color-sand-100: #1a1d17;
+  --color-paper: #1c1f18;
+  --color-ink: #f1ede3;
+  --color-muted: #9aa39a;
+  --color-line: #2e3228;
+  --color-charcoal: #0a0b08;
+  --color-emerald-100: #14352a;
+  --color-gold-100: #2a2416;
+  --color-ok-soft: #14352a;
+  --color-alert-soft: #3a1816;
+}
+
+html.dark body {
+  background: var(--color-sand);
+  color: var(--color-ink);
+}
+
+html.dark .siraj-blueprint {
+  background-color: var(--color-sand);
+  background-image:
+    linear-gradient(to left, rgb(241 237 227 / 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(241 237 227 / 0.05) 1px, transparent 1px);
+}
+
+html.dark .siraj-card {
+  box-shadow: 0 10px 28px rgb(0 0 0 / 0.35);
+}
+
+html.dark select,
+html.dark option {
+  background-color: var(--color-paper);
+  color: var(--color-ink);
+}
+
+html.dark input,
+html.dark textarea {
+  color-scheme: dark;
 }

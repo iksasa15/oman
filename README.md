@@ -2,7 +2,9 @@
 
 الموقع يعمل بالكامل داخل المتصفح **بدون قاعدة بيانات وبدون .env**.
 
-دليل الفكرة وكل الصفحات بالتفصيل: [`docs/site-guide.md`](docs/site-guide.md)
+دليل الفكرة وكل الصفحات: [`docs/site-guide.md`](docs/site-guide.md)  
+هوية سِراج (Design System v2): [`docs/design-system-siraj.md`](docs/design-system-siraj.md)  
+خطة إعادة التصميم: [`docs/MAJAN_AI_REDESIGN_PLAN.md`](docs/MAJAN_AI_REDESIGN_PLAN.md)
 
 ```bash
 npm install

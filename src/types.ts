@@ -41,6 +41,54 @@ export type Supplier = {
   certificateId: string
   spendOmr?: number
   icvExpiresOn?: string | null
+  rating?: number
+  onTimePercent?: number
+  deals?: number
+  lastProject?: string
+}
+
+export type PricePoint = { month: string; steel: number; cement: number }
+
+export type CalendarEvent = {
+  id: string
+  date: string
+  title: string
+  kind: 'tender' | 'icv' | 'delivery'
+}
+
+export type ExtractionRecord = {
+  id: string
+  at: string
+  title: string
+  source: 'text' | 'file'
+}
+
+export type AuditAction =
+  | 'approve_invoice'
+  | 'block_invoice'
+  | 'icv_alert'
+  | 'decision_check'
+  | 'track_tender'
+  | 'send_alert'
+  | 'export_report'
+
+export type AuditEntry = {
+  id: string
+  at: string
+  actorId: string
+  actorName: string
+  roleLabel: string
+  action: AuditAction
+  summary: string
+  ref?: string
+}
+
+export type AppNotification = {
+  id: string
+  kind: 'tender' | 'invoice' | 'icv'
+  title: string
+  href: string
+  at: string
 }
 
 export type SpendLine = {
