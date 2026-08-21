@@ -15,7 +15,7 @@ const kindStyle: Record<Kind, string> = {
 
 const kindLabel: Record<Kind, string> = {
   tender: 'موعد مناقصة',
-  icv: 'انتهاء ICV',
+  icv: 'انتهاء شهادة القيمة المحلية',
   delivery: 'تسليم مشروع',
 }
 
@@ -87,8 +87,7 @@ export function CalendarView() {
         <p className="text-sm font-medium text-forest">صفحة جديدة</p>
         <h2 className="siraj-h1 mt-1">التقويم الموحّد</h2>
         <p className="mt-2 max-w-2xl text-muted">
-          ثلاثة ألوان: مناقصات (أخضر) · انتهاء ICV (ذهبي) · تسليم مشاريع (فحمي) — من نفس بيانات
-          المناقصات والموردين.
+          ثلاثة ألوان: مناقصات (أخضر) · انتهاء القيمة المحلية المضافة (ذهبي) · تسليم مشاريع (فحمي).
         </p>
       </div>
 

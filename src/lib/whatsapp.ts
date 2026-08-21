@@ -29,7 +29,9 @@ export function whatsappAlert(tender: Tender) {
     `⏰ آخر موعد: ${tender.deadline ? formatDate(tender.deadline) : '—'}`,
     remaining !== null ? `⏳ متبقٍ: *${remaining} يوماً*` : null,
     `📂 المنصة: ${tender.platform || '—'}`,
-    tender.icvRequired ? `🎯 ICV المطلوب: *${tender.icvRequired}%*` : null,
+    tender.icvRequired
+      ? `🎯 القيمة المحلية المضافة المطلوبة: *${tender.icvRequired}%*`
+      : null,
     '',
     '────────────',
     '📋 *ملخص كراسة الشروط*',

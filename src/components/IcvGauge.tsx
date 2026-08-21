@@ -74,7 +74,7 @@ export function IcvGauge({
         <p className="font-latin text-4xl font-bold tracking-tight tabular-nums" style={{ color }}>
           {percent.toLocaleString('en-US', { maximumFractionDigits: 1 })}%
         </p>
-        <p className="mt-1 text-xs font-semibold text-muted">مؤشر الثقة ICV</p>
+        <p className="mt-1 text-xs font-semibold text-muted">القيمة المحلية المضافة</p>
         <p className="font-latin text-xs text-gold tabular-nums">
           الهدف {target.toLocaleString('en-US')}%
         </p>

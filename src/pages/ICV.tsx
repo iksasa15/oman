@@ -85,11 +85,11 @@ export function ICV() {
   return (
     <div className="space-y-6">
       <div>
-        <p className="text-sm font-medium text-forest">تبويب القيمة المحلية</p>
-        <h2 className="siraj-h1 mt-1">مؤشر الثقة ICV</h2>
+        <p className="text-sm font-medium text-forest">تبويب القيمة المحلية المضافة (ICV)</p>
+        <h2 className="siraj-h1 mt-1">مؤشر الثقة — القيمة المحلية المضافة</h2>
         <p className="mt-2 max-w-2xl text-muted">
-          مؤشر متدرّج، بطاقات شهادة للموردين، محاكي «ماذا لو»، وتقويم انتهاء الشهادات. البيانات
-          مشتركة مع{' '}
+          نسبة القيمة المحلية المضافة لشركة Skills تُحسب من شهادات الموردين ومقاولي الباطن.
+          مؤشر متدرّج، محاكي «ماذا لو»، وتقويم انتهاء الشهادات. البيانات مشتركة مع{' '}
           <Link to="/suppliers" className="font-semibold text-forest underline">
             لوحة الموردين
           </Link>
@@ -112,8 +112,8 @@ export function ICV() {
           </p>
         </Card>
         <div className="grid gap-4 sm:grid-cols-3">
-          <Stat label="نسبة Skills" value={`${icv.percent}%`} tone="gold" />
-          <Stat label="الهدف" value={`${company.icvTarget}%`} />
+          <Stat label="نسبة القيمة المحلية المضافة" value={`${icv.percent}%`} tone="gold" />
+          <Stat label="الهدف التنافسي" value={`${company.icvTarget}%`} hint="ICV Target" />
           <Stat label="الفجوة" value={`${gap}%`} hint={`مشتريات ${omr(icv.total)}`} tone="alert" />
         </div>
       </div>
@@ -122,7 +122,7 @@ export function ICV() {
       <Card className="p-6">
         <div className="mb-4 flex items-center gap-2">
           <Sparkles size={18} className="text-gold" />
-          <h3 className="font-bold">محاكي «ماذا لو» — ICV Simulator</h3>
+          <h3 className="font-bold">محاكي «ماذا لو» — القيمة المحلية المضافة</h3>
         </div>
         <div className="grid gap-3 sm:grid-cols-2">
           <label className="text-sm">

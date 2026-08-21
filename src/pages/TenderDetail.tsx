@@ -106,7 +106,7 @@ export function TenderDetail() {
           <Badge tone={fit ? 'ok' : 'alert'}>{fit ? 'مطابق لـ Skills' : 'غير مطابق'}</Badge>
         </Card>
         <Card className="p-4">
-          <p className="text-xs text-muted">ICV مطلوب</p>
+          <p className="text-xs text-muted">ICV مطلوب — القيمة المحلية المضافة</p>
           <p className="mt-1 font-bold">{tender.icvRequired ?? '—'}%</p>
         </Card>
       </div>

@@ -16,7 +16,7 @@ export function Suppliers() {
         <p className="mt-2 max-w-2xl text-muted">
           نفس بيانات{' '}
           <Link to="/icv" className="font-semibold text-forest underline">
-            القيمة المحلية ICV
+            القيمة المحلية المضافة
           </Link>
           : تقييم النجوم وتاريخ التعامل يغذي المحاكي والشهادات.
         </p>

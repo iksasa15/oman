@@ -50,7 +50,7 @@ export function exportMorningBrief(input: {
       <li>مناقصات مناسبة: ${input.fits} من ${input.tendersTotal}</li>
       <li>فواتير موقوفة: ${input.blocked}</li>
       <li>تنبيهات ICV: ${input.icvAlerts}</li>
-      <li>نسبة ICV: ${input.icvPercent}%</li>
+      <li>نسبة القيمة المحلية المضافة: ${input.icvPercent}%</li>
     </ul>
     <h2>قرارات اليوم</h2>
     <ul>${input.decisionsHtml}</ul>
@@ -126,7 +126,7 @@ export function exportWeeklyReport(input: {
       <li>فرص مناسبة للدرجة: ${fits.length} من ${tenders.length}</li>
       <li>فواتير موقوفة: ${blocked.length}</li>
       <li>تنبيهات ICV / شهادات منتهية: ${icvAlerts.length + expired.length}</li>
-      <li>نسبة القيمة المحلية: ${icvPercent}% (هدف ${company.icvTarget}%) · مشتريات ${omr(icvTotal)}</li>
+      <li>نسبة القيمة المحلية المضافة: ${icvPercent}% (هدف ${company.icvTarget}%) · مشتريات ${omr(icvTotal)}</li>
       <li>قرارات مسجّلة في سجل النشاط: ${auditCount}</li>
     </ul>
     <h2>2. الفرص الحية (مناسبة)</h2>
@@ -139,7 +139,7 @@ export function exportWeeklyReport(input: {
       <thead><tr><th>الرقم</th><th>المورد</th><th>الصنف</th><th>الحالة</th></tr></thead>
       <tbody>${invRows || '<tr><td colspan="4">—</td></tr>'}</tbody>
     </table>
-    <h2>4. القيمة المحلية ICV</h2>
+    <h2>4. القيمة المحلية المضافة (ICV)</h2>
     <p>النسبة الحالية <strong class="num">${icvPercent}%</strong> مقابل هدف <strong class="num">${company.icvTarget}%</strong>.</p>
     <ul>
       ${expired.map((s) => `<li class="gold">شهادة منتهية: ${s.name} (${s.certificateId})</li>`).join('') || '<li class="ok">لا شهادات منتهية ضمن النطاق</li>'}

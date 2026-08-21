@@ -33,7 +33,7 @@ const links = [
   { to: '/', label: 'لوحة التحكم', icon: LayoutDashboard, end: true },
   { to: '/tenders', label: 'المناقصات', icon: Crosshair, end: false },
   { to: '/guardian', label: 'الحارس المالي', icon: ShieldAlert, end: false },
-  { to: '/icv', label: 'القيمة المحلية ICV', icon: Percent, end: false },
+  { to: '/icv', label: 'القيمة المحلية المضافة', icon: Percent, end: false },
   { to: '/suppliers', label: 'الموردون', icon: Truck, end: false },
   { to: '/calendar', label: 'التقويم', icon: CalendarDays, end: false },
   { to: '/extract', label: 'استخراج المناقصة', icon: BrainCircuit, end: false },
@@ -116,7 +116,7 @@ export function Layout() {
         <header className="sticky top-0 z-40 flex flex-wrap items-center justify-between gap-3 border-b border-line bg-paper/90 px-5 py-3 backdrop-blur print:hidden">
           <div>
             <p className="siraj-caption">{company.gradeLabel}</p>
-            <p className="font-semibold text-ink">فرص · حماية صرف · تنبيهات موحّدة</p>
+            <p className="font-semibold text-ink">فرص · حماية صرف · القيمة المحلية المضافة</p>
           </div>
           <div className="flex flex-wrap items-center gap-2">
             <button
