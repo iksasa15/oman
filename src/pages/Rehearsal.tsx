@@ -1,59 +1,88 @@
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { CheckCircle2, ChevronLeft, ChevronRight, Maximize2, Minimize2 } from 'lucide-react'
+import { CheckCircle2, ChevronLeft, ChevronRight, FileDown, Maximize2, Minimize2 } from 'lucide-react'
 import { tenders } from '../data'
 import { isFit } from '../lib/skills'
 import { useUi } from '../lib/ui'
+import { useSkillsData } from '../lib/useSkillsData'
+import { exportWeeklyReport } from '../lib/pdfReport'
 import { Card } from '../components/Layout'
 
+/** القسم 6 — مسار العرض المحدّث في الاجتماع */
 const steps = [
   {
-    who: 'المبرمجة + المسوّقة',
-    title: 'مسح المناقصات',
-    to: '/tenders',
-    action: 'اضغط «مسح المنصات» ثم افتح مناقصة مناسبة وكراسة الشروط.',
+    who: 'الجميع',
+    title: 'الوضع التقديمي',
+    to: '/rehearsal',
+    action: 'ابدأ من هنا بملء الشاشة. تنقّل بالأسهم فقط — بدون شريط جانبي.',
   },
   {
     who: 'المبرمجة',
-    title: 'تنبيه واتساب + التلخيص',
+    title: 'غرفة العمليات — Bento',
     to: '/',
-    action: 'من لوحة التحكم صدّر موجز الصباح أو أرسل واتساب لأقرب فرصة.',
+    action: 'أظهر Hero لأقرب فرصة + قرارات اليوم + Weekly Pulse.',
   },
   {
     who: 'المبرمجة + المسوّقة',
-    title: 'رفع الفواتير الوهمية',
+    title: 'المناقصات + ⌘K',
+    to: '/tenders',
+    action: 'ابحث ⌘K عن مناقصة، افرز حسب Fit Score، واعرض المستبعدة (طريق مسقط السريع).',
+  },
+  {
+    who: 'المبرمجة',
+    title: 'تفاصيل + Checklist + تقرير عطاء',
+    to: '/tenders/2026-1620',
+    action: 'تبويبات الكراسة، علّم المستندات، صدّر تقرير عطاء PDF.',
+  },
+  {
+    who: 'المبرمجة',
+    title: 'تنبيه واتساب',
+    to: '/',
+    action: 'من لوحة التحكم أرسل واتساب لأقرب فرصة — الرسالة جاهزة على الهاتف.',
+  },
+  {
+    who: 'المبرمجة + المسوّقة',
+    title: 'الحارس المالي',
     to: '/guardian',
-    action: 'افحص الفواتير الثلاث: أخضر مطابق، أحمر +5 ر.ع، ذهبي ICV منتهية.',
+    action: 'الفواتير الثلاث بالترتيب: أخضر → أحمر → ذهبي + سجل انحراف الأسعار.',
   },
   {
     who: 'المسوّقة',
-    title: 'عداد ICV + المحاكي',
+    title: 'ICV — مؤشر الثقة + ماذا لو',
     to: '/icv',
-    action: 'جرّبي محاكي «ماذا لو» وأكّدي تنبيه شهادة مسقط ستيل.',
+    action: 'أظهر المحاكي: حوّل مستورداً لمحلي وشاهد النسبة ترتفع فوراً.',
   },
   {
     who: 'الجميع',
-    title: 'الموردون والتقويم',
+    title: 'الموردون + التقويم',
     to: '/suppliers',
-    action: 'اطلعوا على تقييم الموردين ثم التقويم الموحّد للمواعيد.',
+    action: 'شوف قد وش النظام صار متكامل — ثم افتح التقويم الموحّد.',
   },
   {
     who: 'المبرمجة',
-    title: 'استخراج النص / الماسح',
+    title: 'استخراج سريع',
     to: '/extract',
-    action: 'استخرج من نص أو ارفع ملفاً — يظهر في سجل العمليات.',
+    action: 'استخرج من نص أو ملف — يظهر في سجل العمليات.',
   },
   {
     who: 'الجميع',
-    title: 'توقيع اتفاقية السرية',
+    title: 'التقرير الأسبوعي PDF',
+    to: '/',
+    action: 'من الهيدر اضغط «تقرير أسبوعي» — ختام مبهر للإدارة/البنك.',
+    weekly: true,
+  },
+  {
+    who: 'الجميع',
+    title: 'اتفاقية السرية',
     to: '/nda',
-    action: 'اطبعوا الاتفاقية، وقّعوا، ثم ابدؤوا التحضير للاجتماع.',
+    action: 'إن لزم التوقيع قبل مشاركة الشاشات.',
   },
 ]
 
 export function Rehearsal() {
   const fitCount = tenders.filter(isFit).length
   const { presentation, setPresentation } = useUi()
+  const { tenders: liveTenders, invoices, suppliers, icv, auditLog, pushAudit } = useSkillsData()
   const [slide, setSlide] = useState(0)
 
   useEffect(() => {
@@ -75,12 +104,24 @@ export function Rehearsal() {
     return () => setPresentation(false)
   }, [setPresentation])
 
+  function runWeekly() {
+    exportWeeklyReport({
+      tenders: liveTenders,
+      invoices,
+      suppliers,
+      icvPercent: icv.percent,
+      icvTotal: icv.total,
+      auditCount: auditLog.length,
+    })
+    pushAudit('export_report', 'تصدير التقرير الأسبوعي الشامل PDF (من البروفة)')
+  }
+
   if (presentation) {
     const step = steps[slide]
     return (
       <div className="mx-auto flex min-h-[80svh] max-w-4xl flex-col justify-center">
         <p className="text-sm text-gold">
-          الوضع التقديمي · {slide + 1} / {steps.length}
+          القسم 6 · الوضع التقديمي · {slide + 1} / {steps.length}
         </p>
         <h2 className="siraj-h1 mt-4 text-4xl sm:text-5xl">{step.title}</h2>
         <p className="mt-2 text-muted">{step.who}</p>
@@ -102,9 +143,19 @@ export function Rehearsal() {
           >
             التالي <ChevronLeft size={18} />
           </button>
-          <Link to={step.to} className="text-sm font-semibold text-forest underline">
-            افتح الصفحة
-          </Link>
+          {'weekly' in step && step.weekly ? (
+            <button
+              type="button"
+              onClick={runWeekly}
+              className="inline-flex items-center gap-2 border border-forest/30 bg-ok-soft px-4 py-3 text-sm font-semibold text-forest"
+            >
+              <FileDown size={16} /> تصدير التقرير الآن
+            </button>
+          ) : (
+            <Link to={step.to} className="text-sm font-semibold text-forest underline">
+              افتح الصفحة
+            </Link>
+          )}
           <button
             type="button"
             onClick={() => setPresentation(false)}
@@ -121,10 +172,10 @@ export function Rehearsal() {
     <div className="space-y-6">
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <p className="text-sm font-medium text-forest">بروفة الاجتماع</p>
-          <h2 className="siraj-h1 mt-1">لوحة البروفة المشتركة</h2>
+          <p className="text-sm font-medium text-forest">القسم 6 — مسار العرض</p>
+          <h2 className="siraj-h1 mt-1">بروفة الاجتماع</h2>
           <p className="mt-2 max-w-2xl text-muted">
-            تمرّون عليها بالترتيب أمام العميل. فعّل الوضع التقديمي لملء الشاشة بأسهم فقط.
+            11 خطوة مطابقة لمسار الاجتماع المحدّث. فعّل الوضع التقديمي لملء الشاشة.
           </p>
         </div>
         <button
@@ -150,8 +201,8 @@ export function Rehearsal() {
           <p className="mt-1 text-2xl font-bold text-ok siraj-money">{fitCount}</p>
         </Card>
         <Card className="p-4">
-          <p className="text-xs text-muted">فواتير PDF</p>
-          <p className="mt-1 text-2xl font-bold siraj-money">3</p>
+          <p className="text-xs text-muted">خطوات العرض</p>
+          <p className="mt-1 text-2xl font-bold siraj-money">{steps.length}</p>
         </Card>
       </div>
 
@@ -169,12 +220,22 @@ export function Rehearsal() {
                 </h3>
                 <p className="mt-2 text-sm text-muted">{step.action}</p>
               </div>
-              <Link
-                to={step.to}
-                className="border border-forest/30 bg-ok-soft px-3 py-2 text-sm font-semibold text-forest"
-              >
-                افتح
-              </Link>
+              {'weekly' in step && step.weekly ? (
+                <button
+                  type="button"
+                  onClick={runWeekly}
+                  className="border border-forest/30 bg-ok-soft px-3 py-2 text-sm font-semibold text-forest"
+                >
+                  تصدير PDF
+                </button>
+              ) : (
+                <Link
+                  to={step.to}
+                  className="border border-forest/30 bg-ok-soft px-3 py-2 text-sm font-semibold text-forest"
+                >
+                  افتح
+                </Link>
+              )}
             </div>
           </Card>
         ))}

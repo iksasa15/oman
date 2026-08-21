@@ -210,6 +210,28 @@ html.dark .siraj-card {
   box-shadow: 0 10px 28px rgb(0 0 0 / 0.35);
 }
 
+/* تباين الوضع الداكن — نصوص وروابط */
+html.dark .text-muted {
+  color: #a8b0a8;
+}
+
+html.dark a.text-forest,
+html.dark .text-forest {
+  color: #3d9a78;
+}
+
+html.dark .bg-ok-soft {
+  background-color: #14352a;
+}
+
+html.dark .bg-alert-soft {
+  background-color: #3a1816;
+}
+
+html.dark .bg-gold-100 {
+  background-color: #2a2416;
+}
+
 html.dark select,
 html.dark option {
   background-color: var(--color-paper);
