@@ -17,6 +17,7 @@ import {
   tenders as seedTenders,
 } from '../data'
 import { CURRENT_USER, currentRole } from './roles'
+import { classifyInvoice } from './invoiceClassify'
 import type {
   AppNotification,
   AuditAction,
@@ -137,7 +138,7 @@ export function SkillsDataProvider({ children }: { children: ReactNode }) {
   const notifications = useMemo(() => {
     const list: AppNotification[] = []
     for (const inv of invoices) {
-      if (inv.kind === 'price' || inv.kind === 'qty') {
+      if (classifyInvoice(inv, tolerance) === 'alert') {
         list.push({
           id: `inv-${inv.invoiceNo}`,
           kind: 'invoice',
@@ -177,7 +178,7 @@ export function SkillsDataProvider({ children }: { children: ReactNode }) {
       })
     }
     return list
-  }, [invoices, suppliers, tenders])
+  }, [invoices, suppliers, tenders, tolerance])
 
   const unreadCount = useMemo(
     () => notifications.filter((n) => !notifReadIds.includes(n.id)).length,

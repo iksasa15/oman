@@ -1,11 +1,21 @@
 import { useEffect, useRef, useState } from 'react'
+import {
+  CartesianGrid,
+  Legend,
+  Line,
+  LineChart,
+  ResponsiveContainer,
+  Tooltip,
+  XAxis,
+  YAxis,
+} from 'recharts'
 import { Download, FileSpreadsheet, FileUp, LoaderCircle, ShieldAlert, ShieldCheck, Stamp } from 'lucide-react'
 import { demoMatches, priceDrift } from '../data'
 import { useSkillsData } from '../lib/useSkillsData'
 import { omr } from '../lib/format'
 import { exportAccountantReport } from '../lib/pdfReport'
+import { classifyInvoice, priceDeltaPercent } from '../lib/invoiceClassify'
 import { Card } from '../components/Layout'
-import { Sparkline } from '../components/Sparkline'
 import type { InvoiceMatch, MatchKind } from '../types'
 
 const samples: {
@@ -32,23 +42,10 @@ function pickKind(name: string): keyof typeof demoMatches {
   return 'steel'
 }
 
-function isBlocked(kind: MatchKind) {
-  return kind === 'price' || kind === 'qty'
-}
-
 function sampleClass(tone: 'ok' | 'alert' | 'gold') {
   if (tone === 'ok') return 'border-forest/30 bg-ok-soft text-ok hover:bg-emerald-100'
   if (tone === 'gold') return 'border-gold/35 bg-gold-100 text-gold'
   return 'border-alert/30 bg-alert-soft text-alert'
-}
-
-function driftOverTolerance(
-  match: InvoiceMatch,
-  tolerance: number,
-): boolean {
-  if (match.kind !== 'price') return false
-  const pct = ((match.invoicePrice - match.poPrice) / match.poPrice) * 100
-  return pct > tolerance
 }
 
 export function Guardian() {
@@ -58,7 +55,8 @@ export function Guardian() {
   const [fileName, setFileName] = useState<string | null>(null)
   const [result, setResult] = useState<InvoiceMatch | null>(null)
   const timers = useRef<number[]>([])
-  const blocked = invoices.filter((item) => isBlocked(item.kind))
+
+  const blocked = invoices.filter((item) => classifyInvoice(item, tolerance) === 'alert')
   const icvAlerts = invoices.filter((item) => item.kind === 'icv')
 
   function clearTimers() {
@@ -97,16 +95,11 @@ export function Guardian() {
     if (kind === 'excel') {
       const csv = [
         'رقم,مورد,صنف,كمية,سعر,حالة',
-        ...invoices.map((inv) =>
-          [
-            inv.invoiceNo,
-            inv.vendor,
-            inv.item,
-            inv.invoiceQty,
-            inv.invoicePrice,
-            isBlocked(inv.kind) ? 'موقوفة' : inv.kind === 'icv' ? 'تنبيه ICV' : 'معتمدة',
-          ].join(','),
-        ),
+        ...invoices.map((inv) => {
+          const c = classifyInvoice(inv, tolerance)
+          const status = c === 'alert' ? 'موقوفة' : c === 'gold' ? 'تنبيه ICV' : 'معتمدة'
+          return [inv.invoiceNo, inv.vendor, inv.item, inv.invoiceQty, inv.invoicePrice, status].join(',')
+        }),
       ].join('\n')
       const blob = new Blob(['\ufeff' + csv], { type: 'text/csv;charset=utf-8' })
       const url = URL.createObjectURL(blob)
@@ -117,7 +110,6 @@ export function Guardian() {
       URL.revokeObjectURL(url)
       return
     }
-
     exportAccountantReport(invoices, tolerance)
   }
 
@@ -128,7 +120,7 @@ export function Guardian() {
           <p className="text-sm font-medium text-alert">محطة الفحص</p>
           <h2 className="siraj-h1 mt-1">فحص فواتير الحديد والإسمنت</h2>
           <p className="mt-2 max-w-2xl text-muted">
-            مسار أفقي RTL بأربع خطوات وختم عند كل اعتماد — مع سجل انحراف الأسعار وحد تحمّل قابل للتعديل.
+            مسار فحص RTL · حد تحمّل حيّ · سجل انحراف أسعار (recharts).
           </p>
         </div>
         <div className="flex flex-wrap gap-2">
@@ -152,7 +144,7 @@ export function Guardian() {
       {blocked.length ? (
         <div className="border-2 border-alert bg-alert-soft px-5 py-4 text-alert siraj-cut">
           <p className="flex items-center gap-2 text-lg font-bold">
-            <ShieldAlert /> كشف أحمر: {blocked.length} فاتورة موقوفة
+            <ShieldAlert /> كشف أحمر: {blocked.length} فاتورة فوق حد التحمّل ({tolerance}%)
           </p>
         </div>
       ) : null}
@@ -165,7 +157,6 @@ export function Guardian() {
         </div>
       ) : null}
 
-      {/* Horizontal inspection station */}
       <Card className="p-5">
         <p className="siraj-caption mb-4">مسار الفحص</p>
         <ol className="flex flex-row-reverse flex-wrap items-center justify-center gap-2 sm:gap-0">
@@ -236,7 +227,11 @@ export function Guardian() {
           <div>
             <h3 className="font-bold">حد التحمّل (Tolerance)</h3>
             <p className="mt-1 text-sm text-muted">
-              زيادة السعر المسموحة قبل التحويل لأحمر: <strong className="siraj-money">{tolerance}%</strong>
+              زيادة السعر المسموحة قبل الأحمر:{' '}
+              <strong className="siraj-money">{tolerance}%</strong>
+              <span className="mt-1 block text-xs">
+                مثال الحديد +5 ر.ع ≈ 2.0% — ارفع الحد فوقها فتتحول لأخضر فوراً.
+              </span>
             </p>
             <input
               type="range"
@@ -246,47 +241,78 @@ export function Guardian() {
               value={tolerance}
               onChange={(e) => setTolerance(Number(e.target.value))}
               className="mt-3 w-full accent-forest"
+              aria-label="حد التحمّل"
             />
-          </div>
-          <div>
-            <h3 className="font-bold">سجل انحراف الأسعار</h3>
-            <p className="mt-1 text-xs text-muted">حديد (أخضر) · إسمنت (ذهبي) — شهرياً</p>
-            <div className="mt-3 flex flex-wrap items-end gap-6">
-              <div>
-                <p className="mb-1 text-xs text-forest">حديد</p>
-                <Sparkline values={priceDrift.map((p) => p.steel)} width={180} color="#16694E" />
-              </div>
-              <div>
-                <p className="mb-1 text-xs text-gold">إسمنت</p>
-                <Sparkline values={priceDrift.map((p) => p.cement)} width={180} color="#B8862E" />
-              </div>
-            </div>
-            <div className="mt-2 flex justify-between text-[10px] text-muted">
-              {priceDrift.map((p) => (
-                <span key={p.month}>{p.month}</span>
-              ))}
+            <div className="mt-1 flex justify-between text-[10px] text-muted">
+              <span>0%</span>
+              <span>5%</span>
+              <span>10%</span>
             </div>
           </div>
         </Card>
       </div>
 
-      {result ? <MatchCard match={result} overTolerance={driftOverTolerance(result, tolerance)} /> : null}
+      {/* Price drift — recharts */}
+      <Card className="p-5">
+        <h3 className="font-bold">سجل انحراف الأسعار</h3>
+        <p className="mt-1 text-xs text-muted">حديد (أخضر) · إسمنت (ذهبي) — شهرياً عبر recharts</p>
+        <div className="mt-4 h-56 w-full min-w-0" dir="ltr">
+          <ResponsiveContainer width="100%" height="100%">
+            <LineChart data={priceDrift} margin={{ top: 8, right: 8, left: 0, bottom: 0 }}>
+              <CartesianGrid strokeDasharray="3 3" stroke="#D8D3C6" />
+              <XAxis dataKey="month" tick={{ fontSize: 11 }} />
+              <YAxis yAxisId="steel" tick={{ fontSize: 11 }} domain={['auto', 'auto']} width={40} />
+              <YAxis yAxisId="cement" orientation="right" tick={{ fontSize: 11 }} width={36} />
+              <Tooltip
+                contentStyle={{
+                  fontFamily: 'IBM Plex Sans Arabic, sans-serif',
+                  direction: 'rtl',
+                  borderRadius: 0,
+                }}
+              />
+              <Legend />
+              <Line
+                yAxisId="steel"
+                type="monotone"
+                dataKey="steel"
+                name="حديد"
+                stroke="#16694E"
+                strokeWidth={2}
+                dot={{ r: 3 }}
+              />
+              <Line
+                yAxisId="cement"
+                type="monotone"
+                dataKey="cement"
+                name="إسمنت"
+                stroke="#B8862E"
+                strokeWidth={2}
+                dot={{ r: 3 }}
+              />
+            </LineChart>
+          </ResponsiveContainer>
+        </div>
+      </Card>
+
+      {result ? (
+        <MatchCard match={result} tone={classifyInvoice(result, tolerance)} tolerance={tolerance} />
+      ) : null}
 
       {invoices.length ? (
         <div className="grid gap-3">
           <h3 className="font-bold">سجل فواتير المواد الخام</h3>
           {invoices.map((invoice) => {
-            const blockedItem = isBlocked(invoice.kind)
-            const icvItem = invoice.kind === 'icv'
-            const over = driftOverTolerance(invoice, tolerance)
+            const tone = classifyInvoice(invoice, tolerance)
+            const delta =
+              invoice.kind === 'price' ? priceDeltaPercent(invoice).toFixed(1) : null
             return (
               <Card
                 key={invoice.invoiceNo}
                 cut
                 className={`p-4 ${
-                  blockedItem || over
+                  tone === 'alert'
                     ? 'border-alert bg-alert-soft'
-                    : icvItem
+                    : tone === 'gold'
                       ? 'border-gold bg-gold-100'
                       : 'border-forest/25 bg-ok-soft'
                 }`}
@@ -294,17 +320,19 @@ export function Guardian() {
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <p
                     className={`font-semibold ${
-                      blockedItem || over ? 'text-alert' : icvItem ? 'text-gold' : 'text-ok'
+                      tone === 'alert' ? 'text-alert' : tone === 'gold' ? 'text-gold' : 'text-ok'
                     }`}
                   >
                     <span className="font-latin">{invoice.invoiceNo}</span> — {invoice.item}
                   </p>
                   <span className="text-xs font-bold">
-                    {blockedItem || over
+                    {tone === 'alert'
                       ? 'خطأ أحمر — أوقف الصرف'
-                      : icvItem
+                      : tone === 'gold'
                         ? 'تنبيه مدير — ICV'
-                        : 'مطابقة خضراء'}
+                        : invoice.kind === 'price'
+                          ? `ضمن الحد (+${delta}% ≤ ${tolerance}%)`
+                          : 'مطابقة خضراء'}
                   </span>
                 </div>
                 <p className="mt-1 text-sm text-muted">{invoice.note}</p>
@@ -317,22 +345,39 @@ export function Guardian() {
   )
 }
 
-function MatchCard({ match, overTolerance }: { match: InvoiceMatch; overTolerance: boolean }) {
-  const blockedItem = isBlocked(match.kind) || overTolerance
-  const icvItem = match.kind === 'icv'
+function MatchCard({
+  match,
+  tone,
+  tolerance,
+}: {
+  match: InvoiceMatch
+  tone: 'ok' | 'alert' | 'gold'
+  tolerance: number
+}) {
   const kindLabel: Record<MatchKind, string> = {
     ok: 'مطابقة مكتملة',
     price: 'زيادة في السعر',
     qty: 'نقص في الكمية',
     icv: 'شهادة ICV منتهية',
   }
-  const banner = blockedItem ? 'bg-alert text-paper' : icvItem ? 'bg-gold text-paper' : 'bg-ok text-paper'
-  const border = blockedItem
-    ? 'border-2 border-alert'
-    : icvItem
-      ? 'border-2 border-gold'
-      : 'border-2 border-ok'
-  const title = blockedItem ? 'إيقاف الصرف فوراً' : icvItem ? 'تنبيه للمدير' : 'اعتماد الصرف'
+  const banner =
+    tone === 'alert' ? 'bg-alert text-paper' : tone === 'gold' ? 'bg-gold text-paper' : 'bg-ok text-paper'
+  const border =
+    tone === 'alert'
+      ? 'border-2 border-alert'
+      : tone === 'gold'
+        ? 'border-2 border-gold'
+        : 'border-2 border-ok'
+  const title =
+    tone === 'alert'
+      ? 'إيقاف الصرف فوراً'
+      : tone === 'gold'
+        ? 'تنبيه للمدير'
+        : match.kind === 'price'
+          ? `اعتماد — ضمن حد ${tolerance}%`
+          : 'اعتماد الصرف'
+  const priceBad = match.kind === 'price' && tone === 'alert'
+  const qtyBad = match.kind === 'qty'
   const cell = (bad: boolean) => (bad ? 'bg-alert text-paper font-bold' : '')
 
   return (
@@ -340,7 +385,7 @@ function MatchCard({ match, overTolerance }: { match: InvoiceMatch; overToleranc
       <div className={`px-6 py-4 ${banner}`}>
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div className="flex items-center gap-2">
-            {blockedItem || icvItem ? <ShieldAlert /> : <ShieldCheck />}
+            {tone === 'ok' ? <ShieldCheck /> : <ShieldAlert />}
             <h3 className="text-xl font-bold">
               {title} — {kindLabel[match.kind]}
             </h3>
@@ -368,8 +413,8 @@ function MatchCard({ match, overTolerance }: { match: InvoiceMatch; overToleranc
                 {match.vendor}
                 <span className="mt-0.5 block text-xs text-muted">{match.item}</span>
               </td>
-              <td className={`siraj-money ${cell(match.kind === 'qty')}`}>{match.invoiceQty}</td>
-              <td className={`siraj-money ${cell(match.kind === 'price')}`}>{omr(match.invoicePrice)}</td>
+              <td className={`siraj-money ${cell(qtyBad)}`}>{match.invoiceQty}</td>
+              <td className={`siraj-money ${cell(priceBad)}`}>{omr(match.invoicePrice)}</td>
             </tr>
             <tr className="border-t border-line/80">
               <td className="py-3">أمر الشراء</td>
@@ -382,7 +427,7 @@ function MatchCard({ match, overTolerance }: { match: InvoiceMatch; overToleranc
               <td className="py-3">إيصال المستودع</td>
               <td className="font-latin">{match.grnNo}</td>
               <td>—</td>
-              <td className={`siraj-money ${cell(match.kind === 'qty')}`}>{match.grnQty}</td>
+              <td className={`siraj-money ${cell(qtyBad)}`}>{match.grnQty}</td>
               <td className="siraj-money">—</td>
             </tr>
           </tbody>

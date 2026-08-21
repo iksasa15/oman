@@ -1,5 +1,6 @@
 import { useMemo, useState } from 'react'
-import { FileBadge2, Sparkles } from 'lucide-react'
+import { Link } from 'react-router-dom'
+import { FileBadge2, Sparkles, Star } from 'lucide-react'
 import { company, isIcvExpired } from '../data'
 import { simulateSwap } from '../lib/icvSimulator'
 import { useSkillsData } from '../lib/useSkillsData'
@@ -87,7 +88,12 @@ export function ICV() {
         <p className="text-sm font-medium text-forest">تبويب القيمة المحلية</p>
         <h2 className="siraj-h1 mt-1">مؤشر الثقة ICV</h2>
         <p className="mt-2 max-w-2xl text-muted">
-          مؤشر متدرّج، بطاقات شهادة للموردين، محاكي «ماذا لو»، وتقويم انتهاء الشهادات.
+          مؤشر متدرّج، بطاقات شهادة للموردين، محاكي «ماذا لو»، وتقويم انتهاء الشهادات. البيانات
+          مشتركة مع{' '}
+          <Link to="/suppliers" className="font-semibold text-forest underline">
+            لوحة الموردين
+          </Link>
+          .
         </p>
       </div>
 
@@ -223,6 +229,16 @@ export function ICV() {
                 {expiredS ? (
                   <p className="mt-3 text-xs font-semibold text-gold">شهادة منتهية — لا تُحتسب</p>
                 ) : null}
+                <div className="mt-3 flex gap-0.5">
+                  {[1, 2, 3, 4, 5].map((n) => (
+                    <Star
+                      key={n}
+                      size={12}
+                      className={n <= (s.rating ?? 3) ? 'text-gold' : 'text-line'}
+                      fill={n <= (s.rating ?? 3) ? 'currentColor' : 'none'}
+                    />
+                  ))}
+                </div>
               </button>
             )
           })}

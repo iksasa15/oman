@@ -5,6 +5,7 @@ import { isFit } from '../lib/skills'
 import { useSkillsData } from '../lib/useSkillsData'
 import { daysLeft, formatDate, omr } from '../lib/format'
 import { exportMorningBrief as printMorningBrief } from '../lib/pdfReport'
+import { classifyInvoice } from '../lib/invoiceClassify'
 import { Card, Stat } from '../components/Layout'
 import { Button } from '../components/ui'
 import { IcvGauge } from '../components/IcvGauge'
@@ -21,10 +22,11 @@ export function Dashboard() {
     trackedIds,
     decisionDone,
     setDecisionDone,
+    tolerance,
   } = useSkillsData()
 
   const fits = tenders.filter(isFit)
-  const blocked = invoices.filter((item) => item.kind === 'price' || item.kind === 'qty')
+  const blocked = invoices.filter((item) => classifyInvoice(item, tolerance) === 'alert')
   const icvAlerts = invoices.filter((item) => item.kind === 'icv')
   const today = new Date().toISOString().slice(0, 10)
   const upcoming = fits.filter((tender) => tender.deadline >= today)

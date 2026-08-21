@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom'
 import { Star } from 'lucide-react'
 import { isIcvExpired } from '../data'
 import { useSkillsData } from '../lib/useSkillsData'
@@ -13,7 +14,11 @@ export function Suppliers() {
         <p className="text-sm font-medium text-forest">صفحة جديدة</p>
         <h2 className="siraj-h1 mt-1">لوحة الموردين</h2>
         <p className="mt-2 max-w-2xl text-muted">
-          كل الموردين ومقاولي الباطن: تاريخ التعامل، الالتزام بالمواعيد، وتقييم داخلي يغذي صفحة ICV.
+          نفس بيانات{' '}
+          <Link to="/icv" className="font-semibold text-forest underline">
+            القيمة المحلية ICV
+          </Link>
+          : تقييم النجوم وتاريخ التعامل يغذي المحاكي والشهادات.
         </p>
       </div>
 

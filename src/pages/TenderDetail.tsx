@@ -30,6 +30,7 @@ export function TenderDetail() {
   const left = tender.deadline ? daysLeft(tender.deadline) : null
   const score = fitScore(tender)
   const checks = getDocChecks(tender.id)
+  const docsDone = bidDocuments.filter((d) => checks[d]).length
   const progress =
     left === null ? 0 : left < 0 ? 100 : Math.min(100, Math.max(5, 100 - left * 3))
 
@@ -50,7 +51,7 @@ export function TenderDetail() {
     { id: 'overview', label: 'نظرة عامة' },
     { id: 'conditions', label: 'الشروط الحاكمة' },
     { id: 'materials', label: 'المواد' },
-    { id: 'docs', label: 'المستندات' },
+    { id: 'docs', label: `المستندات (${docsDone}/${bidDocuments.length})` },
   ]
 
   return (
@@ -174,19 +175,24 @@ export function TenderDetail() {
         ) : null}
 
         {tab === 'docs' ? (
-          <ul className="space-y-3">
-            {bidDocuments.map((doc) => (
-              <li key={doc} className="flex items-center gap-3 text-sm">
-                <input
-                  type="checkbox"
-                  checked={Boolean(checks[doc])}
-                  onChange={(e) => setDocCheck(tender.id, doc, e.target.checked)}
-                  className="size-4 accent-forest"
-                />
-                <span className={checks[doc] ? 'text-muted line-through' : ''}>{doc}</span>
-              </li>
-            ))}
-          </ul>
+          <>
+            <p className="mb-4 text-sm text-muted">
+              تُحفظ الاختيارات محلياً في المتصفح · أنجزت {docsDone} من {bidDocuments.length}
+            </p>
+            <ul className="space-y-3">
+              {bidDocuments.map((doc) => (
+                <li key={doc} className="flex items-center gap-3 text-sm">
+                  <input
+                    type="checkbox"
+                    checked={Boolean(checks[doc])}
+                    onChange={(e) => setDocCheck(tender.id, doc, e.target.checked)}
+                    className="size-4 accent-forest"
+                  />
+                  <span className={checks[doc] ? 'text-muted line-through' : ''}>{doc}</span>
+                </li>
+              ))}
+            </ul>
+          </>
         ) : null}
       </Card>
     </div>

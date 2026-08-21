@@ -16,10 +16,15 @@
 
 ## الأسبوع 2
 
-| اليوم | الهدف | الحالة |
-|---|---|---|
-| 8–13 | Tabs · Guardian · ICV · Suppliers · Calendar · ⌘K · Audit · Dark · PDF · Presentation | ✅ |
-| 14 | تلميع + site-guide | ⏳ |
+| اليوم | الهدف | الحالة | Commit مقترح |
+|---|---|---|---|
+| 8 | تفاصيل مناقصة Tabs + Checklist | ✅ | `day-08: tender detail tabs + docs checklist` |
+| 9 | Guardian drift (recharts) + tolerance | ✅ | `day-09: guardian recharts + live tolerance` |
+| 10 | ICV simulator + confidence + cert calendar | ✅ | `day-10: icv simulator + confidence ring` |
+| 11 | Suppliers + Calendar | ✅ | `day-11: suppliers + unified calendar` |
+| 12 | ⌘K + Audit + Dark | ✅ | — |
+| 13 | PDF أسبوعي + Presentation | ✅ | — |
+| 14 | تلميع + site-guide | ⏳ | `day-14: polish + site-guide` |
 
 ## يوم 2 — DoD
 
@@ -60,3 +65,27 @@
 - [x] مراجعة RTL / موبايل / وضع داكن — `docs/week-1-review.md`
 - [x] Commit: `week-1: siraj design system + bento + tenders fit score`
 - [x] Build نظيف (تحذيرات Fast Refresh فقط، لا أخطاء)
+
+## يوم 8 — DoD
+
+- [x] Tabs: نظرة عامة | الشروط | المواد | المستندات
+- [x] Checklist مستندات في localStorage (`majan-bid-docs`)
+- [x] شريط عدّ تنازلي أخضر→ذهبي→أحمر
+
+## يوم 9 — DoD
+
+- [x] رسم انحراف أسعار بـ **recharts** (حديد/إسمنت)
+- [x] Slider حد التحمّل
+- [x] تغيير الحد يعيد تصنيف فواتير السعر فوراً (`classifyInvoice`)
+
+## يوم 10 — DoD
+
+- [x] `icvSimulator.ts` + واجهة ماذا لو
+- [x] مؤشر الثقة المتدرّج (`IcvGauge`)
+- [x] تقويم انتهاء الشهادات 30/15/7
+
+## يوم 11 — DoD
+
+- [x] `/suppliers` تقييم نجوم + سجل تعامل — نفس `useSkillsData` مع ICV
+- [x] `/calendar` مناقصات + ICV + تسليمات بألوان مختلفة
+
