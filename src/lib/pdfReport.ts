@@ -15,12 +15,12 @@ export function printHtml(title: string, bodyHtml: string) {
   win.document.write(`<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"/>
 <title>${title}</title>
 <style>
-  body{font-family:'IBM Plex Sans Arabic',Tahoma,sans-serif;padding:32px;color:#1C2321;line-height:1.7;font-size:14px}
-  h1{font-size:22px;margin:0 0 8px} h2{font-size:16px;margin:20px 0 8px;color:#16694E}
-  .meta{color:#4B5450;font-size:13px} table{width:100%;border-collapse:collapse;margin-top:12px}
-  th,td{border:1px solid #D8D3C6;padding:8px;text-align:right} th{background:#F1EDE3}
+  body{font-family:'IBM Plex Sans Arabic',Tahoma,sans-serif;padding:32px;color:#0B1F3A;line-height:1.7;font-size:14px}
+  h1{font-size:22px;margin:0 0 8px} h2{font-size:16px;margin:20px 0 8px;color:#0B1F3A}
+  .meta{color:#5A6570;font-size:13px} table{width:100%;border-collapse:collapse;margin-top:12px}
+  th,td{border:1px solid #D8D5CC;padding:8px;text-align:right} th{background:#F1EFE8}
   .num{font-family:Inter,monospace;direction:ltr;unicode-bidi:isolate;text-align:right}
-  .ok{color:#16694E} .alert{color:#B3261E} .gold{color:#B8862E}
+  .ok{color:#1A7A55} .alert{color:#B3261E} .gold{color:#C5A059}
   @media print{button{display:none}}
 </style></head><body>
 ${bodyHtml}

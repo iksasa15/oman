@@ -19,7 +19,7 @@ function MiniRing({ percent, size = 64 }: { percent: number; size?: number }) {
   return (
     <div className="relative grid place-items-center" style={{ width: size, height: size }}>
       <svg width={size} height={size} className="-rotate-90">
-        <circle cx={size / 2} cy={size / 2} r={r} fill="none" stroke="#D8D3C6" strokeWidth={stroke} />
+        <circle cx={size / 2} cy={size / 2} r={r} fill="none" stroke="#D8D5CC" strokeWidth={stroke} />
         <circle
           cx={size / 2}
           cy={size / 2}

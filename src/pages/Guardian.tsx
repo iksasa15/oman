@@ -259,7 +259,7 @@ export function Guardian() {
         <div className="mt-4 h-56 w-full min-w-0" dir="ltr">
           <ResponsiveContainer width="100%" height="100%">
             <LineChart data={priceDrift} margin={{ top: 8, right: 8, left: 0, bottom: 0 }}>
-              <CartesianGrid strokeDasharray="3 3" stroke="#D8D3C6" />
+              <CartesianGrid strokeDasharray="3 3" stroke="#D8D5CC" />
               <XAxis dataKey="month" tick={{ fontSize: 11 }} />
               <YAxis yAxisId="steel" tick={{ fontSize: 11 }} domain={['auto', 'auto']} width={40} />
               <YAxis yAxisId="cement" orientation="right" tick={{ fontSize: 11 }} width={36} />
@@ -276,7 +276,7 @@ export function Guardian() {
                 type="monotone"
                 dataKey="steel"
                 name="حديد"
-                stroke="#16694E"
+                stroke="#0B1F3A"
                 strokeWidth={2}
                 dot={{ r: 3 }}
               />
@@ -285,7 +285,7 @@ export function Guardian() {
                 type="monotone"
                 dataKey="cement"
                 name="إسمنت"
-                stroke="#B8862E"
+                stroke="#C5A059"
                 strokeWidth={2}
                 dot={{ r: 3 }}
               />

@@ -9,24 +9,24 @@
   --font-sans: 'IBM Plex Sans Arabic', 'Tajawal', system-ui, sans-serif;
   --font-latin: 'Inter', system-ui, sans-serif;
 
-  /* محايدات — مساحات كبيرة */
-  --color-sand: #faf8f3;
-  --color-sand-100: #f1ede3;
-  --color-paper: #fffcfa;
-  --color-ink: #1c2321;
-  --color-muted: #4b5450;
-  --color-line: #d8d3c6;
-  --color-charcoal: #12140f;
+  /* محايدات — كريمي Executive */
+  --color-sand: #f8f7f3;
+  --color-sand-100: #f1efe8;
+  --color-paper: #ffffff;
+  --color-ink: #0b1f3a;
+  --color-muted: #5a6570;
+  --color-line: #d8d5cc;
+  --color-charcoal: #0b1f3a;
 
-  /* علامة — جرعات صغيرة */
-  --color-forest: #16694e;
-  --color-forest-2: #0b3d2e;
-  --color-emerald-100: #e4f2eb;
-  --color-gold: #b8862e;
-  --color-gold-100: #fbf1de;
+  /* علامة — كحلي + ذهبي Majan AI */
+  --color-forest: #0b1f3a;
+  --color-forest-2: #061428;
+  --color-emerald-100: #e8eef5;
+  --color-gold: #c5a059;
+  --color-gold-100: #f7f0e3;
 
-  /* دلالة مقدّسة */
-  --color-ok: #16694e;
+  /* دلالة حالات (موافق / خطر) */
+  --color-ok: #1a7a55;
   --color-ok-soft: #e4f2eb;
   --color-alert: #b3261e;
   --color-alert-soft: #fbeae9;
@@ -72,8 +72,8 @@ kbd {
 .siraj-blueprint {
   background-color: var(--color-sand);
   background-image:
-    linear-gradient(to left, rgb(28 35 33 / 0.04) 1px, transparent 1px),
-    linear-gradient(to bottom, rgb(28 35 33 / 0.04) 1px, transparent 1px);
+    linear-gradient(to left, rgb(11 31 58 / 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(11 31 58 / 0.04) 1px, transparent 1px);
   background-size: 24px 24px;
 }
 
@@ -82,7 +82,7 @@ kbd {
   border-radius: var(--radius-siraj);
   border: 1px solid var(--color-line);
   background: var(--color-paper);
-  box-shadow: 0 10px 28px rgb(18 20 15 / 0.04);
+  box-shadow: 0 10px 28px rgb(11 31 58 / 0.05);
 }
 
 /* زاوية قص علوية (صناعية) — لبطاقات الحالة */
@@ -179,18 +179,18 @@ th.siraj-money {
   color: var(--color-forest-2);
 }
 
-/* ═══ الوضع الداكن — Charcoal 950 لاجتماعات المساء ═══ */
+/* ═══ الوضع الداكن — كحلي عميق لاجتماعات المساء ═══ */
 html.dark {
-  --color-sand: #12140f;
-  --color-sand-100: #1a1d17;
-  --color-paper: #1c1f18;
-  --color-ink: #f1ede3;
-  --color-muted: #9aa39a;
-  --color-line: #2e3228;
-  --color-charcoal: #0a0b08;
-  --color-emerald-100: #14352a;
+  --color-sand: #061428;
+  --color-sand-100: #0a1a30;
+  --color-paper: #0b1f3a;
+  --color-ink: #f1efe8;
+  --color-muted: #9aa3b0;
+  --color-line: #1e2a3c;
+  --color-charcoal: #040c18;
+  --color-emerald-100: #122840;
   --color-gold-100: #2a2416;
-  --color-ok-soft: #14352a;
+  --color-ok-soft: #0f2e22;
   --color-alert-soft: #3a1816;
 }
 
@@ -202,8 +202,8 @@ html.dark body {
 html.dark .siraj-blueprint {
   background-color: var(--color-sand);
   background-image:
-    linear-gradient(to left, rgb(241 237 227 / 0.05) 1px, transparent 1px),
-    linear-gradient(to bottom, rgb(241 237 227 / 0.05) 1px, transparent 1px);
+    linear-gradient(to left, rgb(241 239 232 / 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(241 239 232 / 0.05) 1px, transparent 1px);
 }
 
 html.dark .siraj-card {
@@ -212,16 +212,16 @@ html.dark .siraj-card {
 
 /* تباين الوضع الداكن — نصوص وروابط */
 html.dark .text-muted {
-  color: #a8b0a8;
+  color: #9aa3b0;
 }
 
 html.dark a.text-forest,
 html.dark .text-forest {
-  color: #3d9a78;
+  color: #d6b46a;
 }
 
 html.dark .bg-ok-soft {
-  background-color: #14352a;
+  background-color: #0f2e22;
 }
 
 html.dark .bg-alert-soft {

@@ -1,6 +1,6 @@
 /**
  * سِراج (Siraj) — Design Tokens المركزية
- * المصدر الوحيد للألوان والمسافات والخطوط (بدل تكرارها في المكونات)
+ * لوحة Majan AI Executive: كحلي · ذهبي · كريمي
  */
 
 export const siraj = {
@@ -9,40 +9,42 @@ export const siraj = {
   meaning: 'المصباح/الفانوس — ضوء يكشف الفرص والمخاطر',
 
   brand: {
-    emerald900: '#0B3D2E',
-    emerald600: '#16694E',
-    emerald100: '#E4F2EB',
-    gold500: '#B8862E',
-    gold100: '#FBF1DE',
+    /** كحلي Majan — كان emerald */
+    emerald900: '#061428',
+    emerald600: '#0B1F3A',
+    emerald100: '#E8EEF5',
+    gold500: '#C5A059',
+    gold100: '#F7F0E3',
   },
 
   semantic: {
-    ok: '#16694E',
+    /** أخضر دلالي لحالة الموافقة (الحارس / Fit) */
+    ok: '#1A7A55',
     okSoft: '#E4F2EB',
     alert: '#B3261E',
     alertSoft: '#FBEAE9',
-    warn: '#B8862E',
-    warnSoft: '#FBF1DE',
+    warn: '#C5A059',
+    warnSoft: '#F7F0E3',
   },
 
   neutral: {
-    sand50: '#FAF8F3',
-    sand100: '#F1EDE3',
-    ink900: '#1C2321',
-    ink600: '#4B5450',
-    ink300: '#D8D3C6',
-    charcoal950: '#12140F',
-    paper: '#FFFCFA',
+    sand50: '#F8F7F3',
+    sand100: '#F1EFE8',
+    ink900: '#0B1F3A',
+    ink600: '#5A6570',
+    ink300: '#D8D5CC',
+    charcoal950: '#0B1F3A',
+    paper: '#FFFFFF',
   },
 
-  /** الوضع الداكن — خلفيات اجتماعات المساء */
+  /** الوضع الداكن — كحلي عميق لاجتماعات المساء */
   dark: {
-    sand: '#12140F',
-    sand100: '#1A1D17',
-    paper: '#1C1F18',
-    ink: '#F1EDE3',
-    muted: '#9AA39A',
-    line: '#2E3228',
+    sand: '#061428',
+    sand100: '#0A1A30',
+    paper: '#0B1F3A',
+    ink: '#F1EFE8',
+    muted: '#9AA3B0',
+    line: '#1E2A3C',
   },
 
   typography: {

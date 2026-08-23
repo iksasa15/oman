@@ -32,14 +32,14 @@ export function fitTone(score: number): 'ok' | 'gold' | 'alert' {
 /** لون متدرّج أحمر → ذهبي → أخضر حسب الدرجة 0–100 */
 export function fitScoreColor(score: number): string {
   const s = Math.max(0, Math.min(100, score))
-  if (s >= 70) return '#16694E'
-  if (s >= 45) return '#B8862E'
+  if (s >= 70) return '#1A7A55'
+  if (s >= 45) return '#C5A059'
   return '#B3261E'
 }
 
 export function fitScoreSoftBg(score: number): string {
   const s = Math.max(0, Math.min(100, score))
   if (s >= 70) return '#E4F2EB'
-  if (s >= 45) return '#FBF1DE'
+  if (s >= 45) return '#F7F0E3'
   return '#FBEAE9'
 }

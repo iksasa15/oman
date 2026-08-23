@@ -2,7 +2,7 @@ export function Sparkline({
   values,
   width = 160,
   height = 40,
-  color = '#16694E',
+  color = '#0B1F3A',
   className = '',
 }: {
   values: number[]

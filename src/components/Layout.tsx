@@ -76,8 +76,8 @@ export function Layout() {
               className={({ isActive }) =>
                 `flex items-center gap-2 px-3 py-2.5 text-sm whitespace-nowrap transition ${
                   isActive
-                    ? 'border-r-2 border-gold bg-forest text-paper'
-                    : 'border-r-2 border-transparent text-sand-100/65 hover:bg-white/4 hover:text-paper'
+                    ? 'border-r-2 border-gold bg-white/10 text-paper'
+                    : 'border-r-2 border-transparent text-sand-100/65 hover:bg-white/5 hover:text-paper'
                 }`
               }
             >
