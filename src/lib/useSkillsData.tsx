@@ -18,6 +18,7 @@ import {
 } from '../data'
 import { CURRENT_USER, currentRole } from './roles'
 import { classifyInvoice } from './invoiceClassify'
+import { isFit } from './skills'
 import type {
   AppNotification,
   AuditAction,
@@ -168,11 +169,12 @@ export function SkillsDataProvider({ children }: { children: ReactNode }) {
         })
       }
     }
-    for (const t of tenders.slice(0, 3)) {
+    const fitTenders = tenders.filter(isFit)
+    for (const t of (fitTenders.length ? fitTenders : tenders).slice(0, 5)) {
       list.push({
         id: `tender-${t.id}`,
         kind: 'tender',
-        title: `مناقصة: ${t.title}`,
+        title: `مناقصة مناسبة: ${t.title}`,
         href: `/tenders/${t.id}`,
         at: t.deadline,
       })

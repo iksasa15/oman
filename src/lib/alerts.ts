@@ -1,6 +1,5 @@
 import type { Tender } from '../types'
-import { company } from '../data'
-import { whatsappAlert } from './whatsapp'
+import { alertPhone, openWhatsApp, whatsappAlert } from './whatsapp'
 
 export type AlertChannel = 'whatsapp' | 'email' | 'sms'
 
@@ -15,25 +14,24 @@ export function buildAlertBody(tender: Tender) {
   return whatsappAlert(tender)
 }
 
-/** قنوات التنبيه — واتساب حقيقي، بريد وSMS محاكاة ببنية جاهزة للتفعيل */
+/** قنوات التنبيه — واتساب إلى الرقم المشترك (أو رقم الشركة) */
 export async function sendAlert(
   channel: AlertChannel,
   tender: Tender,
 ): Promise<AlertResult> {
   const body = buildAlertBody(tender)
+  const phone = alertPhone()
 
   if (channel === 'whatsapp') {
-    const href = `https://wa.me/${company.whatsapp}?text=${encodeURIComponent(body)}`
-    window.open(href, '_blank', 'noopener,noreferrer')
+    openWhatsApp(phone, body)
     return {
       channel,
       ok: true,
-      detail: 'فُتح واتساب بالتلخيص جاهزاً',
+      detail: `فُتح واتساب إلى +${phone} بالتلخيص جاهزاً`,
       mock: false,
     }
   }
 
-  // محاكاة إرسال — لاحقاً: Resend / Twilio
   await new Promise((r) => setTimeout(r, 600))
 
   if (channel === 'email') {
@@ -48,7 +46,7 @@ export async function sendAlert(
   return {
     channel,
     ok: true,
-    detail: `محاكاة SMS إلى +${company.whatsapp} — ${tender.title.slice(0, 40)}…`,
+    detail: `محاكاة SMS إلى +${phone} — ${tender.title.slice(0, 40)}…`,
     mock: true,
   }
 }

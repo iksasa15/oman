@@ -11,6 +11,7 @@ import { Button } from '../components/ui'
 import { IcvGauge } from '../components/IcvGauge'
 import { Sparkline } from '../components/Sparkline'
 import { SendWhatsAppButton } from '../components/SendWhatsAppButton'
+import { WhatsAppAlertsSubscribe } from '../components/WhatsAppAlertsSubscribe'
 
 /** يوم 4–5: Bento + قرارات اليوم من مصدر البيانات الحي */
 export function Dashboard() {
@@ -111,6 +112,8 @@ export function Dashboard() {
           <span className="hidden sm:inline">تصدير موجز الصباح PDF</span>
         </Button>
       </div>
+
+      <WhatsAppAlertsSubscribe />
 
       <div className="grid min-w-0 grid-cols-1 gap-3 sm:gap-4 lg:grid-cols-12">
         {/* Hero */}

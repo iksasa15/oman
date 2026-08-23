@@ -6,7 +6,7 @@ export const company = {
   grade: 2,
   gradeLabel: 'الدرجة الثانية — إنشاءات عامة',
   manager: 'مدير الشركة',
-  whatsapp: (import.meta.env.VITE_WHATSAPP_PHONE ?? '96891234567').replace(/\D/g, ''),
+  whatsapp: (import.meta.env.VITE_WHATSAPP_PHONE ?? '96898552361').replace(/\D/g, ''),
   icvTarget: 40,
 }
 
