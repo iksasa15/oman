@@ -1,25 +1,13 @@
-import { NavLink, Outlet, useLocation } from 'react-router-dom'
+import { Link, NavLink, Outlet, useLocation } from 'react-router-dom'
 import {
-  BrainCircuit,
-  CalendarDays,
-  ClipboardCheck,
   Crosshair,
   FileDown,
-  FileLock2,
   LayoutDashboard,
-  Layers,
   Lock,
-  Moon,
   Percent,
-  ScrollText,
-  Search,
   ShieldAlert,
-  Sun,
-  Truck,
 } from 'lucide-react'
 import { company } from '../data'
-import { CURRENT_USER, ROLES } from '../lib/roles'
-import { useTheme } from '../hooks/useTheme'
 import { useSkillsData } from '../lib/useSkillsData'
 import { useUi } from '../lib/ui'
 import { exportWeeklyReport } from '../lib/pdfReport'
@@ -29,25 +17,18 @@ import { Card } from './ui'
 
 export { Badge, Card } from './ui'
 
+/** قائمة العرض للمستشارين — الركائز الثلاث فقط */
 const links = [
   { to: '/', label: 'لوحة التحكم', icon: LayoutDashboard, end: true },
   { to: '/tenders', label: 'المناقصات', icon: Crosshair, end: false },
   { to: '/guardian', label: 'الحارس المالي', icon: ShieldAlert, end: false },
   { to: '/icv', label: 'القيمة المحلية المضافة', icon: Percent, end: false },
-  { to: '/suppliers', label: 'الموردون', icon: Truck, end: false },
-  { to: '/calendar', label: 'التقويم', icon: CalendarDays, end: false },
-  { to: '/extract', label: 'استخراج المناقصة', icon: BrainCircuit, end: false },
-  { to: '/audit', label: 'سجل النشاط', icon: ScrollText, end: false },
-  { to: '/rehearsal', label: 'بروفة الاجتماع', icon: ClipboardCheck, end: false },
-  { to: '/nda', label: 'اتفاقية السرية', icon: FileLock2, end: false },
-  { to: '/components-preview', label: 'معاينة DS', icon: Layers, end: false },
 ]
 
 export function Layout() {
   const { pathname } = useLocation()
   const blueprint = pathname === '/'
-  const { presentation, setCmdOpen } = useUi()
-  const { dark, toggleDark } = useTheme()
+  const { presentation } = useUi()
   const { tenders, invoices, suppliers, icv, auditLog, pushAudit } = useSkillsData()
 
   function weekly() {
@@ -106,9 +87,15 @@ export function Layout() {
           ))}
         </nav>
         <div className="hidden px-5 py-5 lg:block">
-          <p className="text-xs leading-6 text-sand-100/35">
-            دور: {ROLES[CURRENT_USER.roleId].labelAr} · جرس الإشعارات أعلى الصفحة
+          <p className="mb-3 text-xs leading-6 text-sand-100/35">
+            ثلاث ركائز: فرص · حماية صرف · قيمة محلية
           </p>
+          <Link
+            to="/rehearsal"
+            className="text-[11px] text-sand-100/40 underline decoration-sand-100/20 underline-offset-4 hover:text-gold/80"
+          >
+            مسار العرض
+          </Link>
         </div>
       </aside>
 
@@ -121,33 +108,14 @@ export function Layout() {
           <div className="flex flex-wrap items-center gap-2">
             <button
               type="button"
-              onClick={() => setCmdOpen(true)}
-              className="inline-flex items-center gap-2 border border-line bg-paper px-2.5 py-1.5 text-xs text-muted hover:bg-sand-100"
-              title="بحث شامل"
-            >
-              <Search size={14} />
-              <span className="hidden sm:inline">بحث</span>
-              <kbd className="hidden border border-line px-1 font-latin text-[10px] sm:inline">⌘K</kbd>
-            </button>
-            <button
-              type="button"
               onClick={weekly}
               className="inline-flex items-center gap-1.5 border border-forest/30 bg-ok-soft px-2.5 py-1.5 text-xs font-semibold text-forest"
               title="تقرير أسبوعي شامل"
             >
               <FileDown size={14} />
-              <span className="hidden md:inline">تقرير أسبوعي</span>
+              <span className="hidden sm:inline">تقرير أسبوعي</span>
             </button>
             <NotificationCenter />
-            <button
-              type="button"
-              onClick={toggleDark}
-              className="border border-line bg-paper p-2 hover:bg-sand-100"
-              aria-label={dark ? 'وضع نهاري' : 'وضع داكن'}
-              title={dark ? 'وضع نهاري' : 'وضع داكن لاجتماعات المساء'}
-            >
-              {dark ? <Sun size={16} /> : <Moon size={16} />}
-            </button>
           </div>
         </header>
         <main className={`p-4 sm:p-6 lg:p-8 ${blueprint ? 'siraj-blueprint' : 'bg-sand'}`}>

@@ -101,8 +101,8 @@ export function Dashboard() {
         <div className="min-w-0">
           <p className="text-sm font-medium text-forest">لوحة العميل — Skills للمقاولات</p>
           <h2 className="siraj-h1 mt-1 break-words text-ink">غرفة عمليات مجـان AI</h2>
-          <p className="mt-2 max-w-2xl text-sm text-muted sm:text-base">
-            Bento Grid — أقرب فرصة، قرارات اليوم، ونبض الأسبوع.
+          <p className="mt-2 max-w-2xl text-muted">
+            أقرب فرصة، قرارات اليوم، ونبض الأسبوع — ثلاث ركائز في شاشة واحدة.
           </p>
         </div>
         <Button tone="primary" cut onClick={exportMorningBrief} className="shrink-0">
@@ -224,15 +224,13 @@ export function Dashboard() {
           </ul>
         </Card>
 
-        <Card className="grid min-w-0 place-items-center p-3 sm:p-4 lg:col-span-3">
+        <Card className={`grid min-w-0 place-items-center p-3 sm:p-4 ${tracked.length ? 'lg:col-span-3' : 'lg:col-span-7'}`}>
           <IcvGauge percent={icv.percent} target={company.icvTarget} size={140} />
         </Card>
 
-        <Card className="min-w-0 p-4 sm:p-5 lg:col-span-4">
-          <h3 className="font-bold">متابَعة</h3>
-          {tracked.length === 0 ? (
-            <p className="mt-2 text-sm text-muted">علّم مناقصة كمتابَعة من قائمة المناقصات.</p>
-          ) : (
+        {tracked.length > 0 ? (
+          <Card className="min-w-0 p-4 sm:p-5 lg:col-span-4">
+            <h3 className="font-bold">متابَعة</h3>
             <ul className="mt-3 space-y-2 text-sm">
               {tracked.map((t) => (
                 <li key={t.id} className="min-w-0 break-words">
@@ -243,8 +241,8 @@ export function Dashboard() {
                 </li>
               ))}
             </ul>
-          )}
-        </Card>
+          </Card>
+        ) : null}
       </div>
     </div>
   )

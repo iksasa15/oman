@@ -8,74 +8,44 @@ import { useSkillsData } from '../lib/useSkillsData'
 import { exportWeeklyReport } from '../lib/pdfReport'
 import { Card } from '../components/Layout'
 
-/** القسم 6 — مسار العرض المحدّث في الاجتماع */
+/** مسار عرض مختصر للمستشارين — 6 خطوات */
 const steps = [
   {
-    who: 'الجميع',
-    title: 'الوضع التقديمي',
-    to: '/rehearsal',
-    action: 'ابدأ من هنا بملء الشاشة. تنقّل بالأسهم فقط — بدون شريط جانبي.',
-  },
-  {
-    who: 'المبرمجة',
-    title: 'غرفة العمليات — Bento',
+    who: 'العرض',
+    title: 'لوحة التحكم',
     to: '/',
     action: 'أظهر Hero لأقرب فرصة + قرارات اليوم + Weekly Pulse.',
   },
   {
-    who: 'المبرمجة + المسوّقة',
-    title: 'المناقصات + ⌘K',
+    who: 'العرض',
+    title: 'المناقصات',
     to: '/tenders',
-    action: 'ابحث ⌘K عن مناقصة، افرز حسب Fit Score، واعرض المستبعدة (طريق مسقط السريع).',
+    action: 'افرز حسب Fit Score، واعرض المستبعدة (طريق مسقط السريع).',
   },
   {
-    who: 'المبرمجة',
-    title: 'تفاصيل + Checklist + تقرير عطاء',
+    who: 'العرض',
+    title: 'تفاصيل + واتساب',
     to: '/tenders/2026-1620',
-    action: 'تبويبات الكراسة، علّم المستندات، صدّر تقرير عطاء PDF.',
+    action: 'افتح كراسة الشروط وأرسل تنبيه واتساب للمدير.',
   },
   {
-    who: 'المبرمجة',
-    title: 'تنبيه واتساب',
-    to: '/',
-    action: 'من لوحة التحكم أرسل واتساب لأقرب فرصة — الرسالة جاهزة على الهاتف.',
-  },
-  {
-    who: 'المبرمجة + المسوّقة',
+    who: 'العرض',
     title: 'الحارس المالي',
     to: '/guardian',
-    action: 'الفواتير الثلاث بالترتيب: أخضر → أحمر → ذهبي + سجل انحراف الأسعار.',
+    action: 'الفواتير الثلاث: أخضر → أحمر → ذهبي.',
   },
   {
-    who: 'المسوّقة',
-    title: 'القيمة المحلية المضافة + ماذا لو',
+    who: 'العرض',
+    title: 'القيمة المحلية المضافة',
     to: '/icv',
-    action: 'أظهر مؤشر الثقة ومحاكي تحويل مورد أجنبي لمحلي — نقطة تفاوض قوية.',
+    action: 'مؤشر الثقة + محاكي «ماذا لو» — نقطة تفاوض قوية.',
   },
   {
-    who: 'الجميع',
-    title: 'الموردون + التقويم',
-    to: '/suppliers',
-    action: 'شوف قد وش النظام صار متكامل — ثم افتح التقويم الموحّد.',
-  },
-  {
-    who: 'المبرمجة',
-    title: 'استخراج سريع',
-    to: '/extract',
-    action: 'استخرج من نص أو ملف — يظهر في سجل العمليات.',
-  },
-  {
-    who: 'الجميع',
+    who: 'العرض',
     title: 'التقرير الأسبوعي PDF',
     to: '/',
-    action: 'من الهيدر اضغط «تقرير أسبوعي» — ختام مبهر للإدارة/البنك.',
+    action: 'صدّر ملخصاً شاملاً للإدارة أو البنك.',
     weekly: true,
-  },
-  {
-    who: 'الجميع',
-    title: 'اتفاقية السرية',
-    to: '/nda',
-    action: 'إن لزم التوقيع قبل مشاركة الشاشات.',
   },
 ]
 
@@ -121,10 +91,9 @@ export function Rehearsal() {
     return (
       <div className="mx-auto flex min-h-[80svh] max-w-4xl flex-col justify-center">
         <p className="text-sm text-gold">
-          القسم 6 · الوضع التقديمي · {slide + 1} / {steps.length}
+          مسار العرض · {slide + 1} / {steps.length}
         </p>
         <h2 className="siraj-h1 mt-4 text-4xl sm:text-5xl">{step.title}</h2>
-        <p className="mt-2 text-muted">{step.who}</p>
         <p className="mt-8 text-xl leading-9 text-ink">{step.action}</p>
         <div className="mt-12 flex flex-wrap items-center gap-3">
           <button
@@ -172,10 +141,10 @@ export function Rehearsal() {
     <div className="space-y-6">
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <p className="text-sm font-medium text-forest">القسم 6 — مسار العرض</p>
-          <h2 className="siraj-h1 mt-1">بروفة الاجتماع</h2>
+          <p className="text-sm font-medium text-forest">عرض المستشارين</p>
+          <h2 className="siraj-h1 mt-1">مسار العرض — 6 خطوات</h2>
           <p className="mt-2 max-w-2xl text-muted">
-            11 خطوة مطابقة لمسار الاجتماع المحدّث. فعّل الوضع التقديمي لملء الشاشة.
+            مسار مختصر: فرص · حماية صرف · قيمة محلية · تقرير. فعّل الوضع التقديمي لملء الشاشة.
           </p>
         </div>
         <button
@@ -211,9 +180,7 @@ export function Rehearsal() {
           <Card key={step.title} className="p-5">
             <div className="flex flex-wrap items-start justify-between gap-3">
               <div>
-                <p className="text-xs text-muted">
-                  الخطوة {index + 1} · {step.who}
-                </p>
+                <p className="text-xs text-muted">الخطوة {index + 1}</p>
                 <h3 className="mt-1 flex items-center gap-2 text-lg font-bold">
                   <CheckCircle2 size={18} className="text-forest" />
                   {step.title}
